@@ -1,0 +1,27 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Credentials and secrets
+secrets/
+credentials/
+*.pem
+*.key
+
+# Storage and backups
+minio_data/
+data/
+backups/
+
+# Logs
+logs/
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

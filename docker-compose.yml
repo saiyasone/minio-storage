@@ -1,0 +1,25 @@
+services:
+  minio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: local/minio:community
+    container_name: minio
+    restart: unless-stopped
+
+    command: server /data --console-address ":9080"
+
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9080:9080"
+
+    volumes:
+      - minio_data:/data
+
+volumes:
+  minio_data:
